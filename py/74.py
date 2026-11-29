@@ -1,16 +1,25 @@
 class Solution:
     def searchMatrix(self, matrix: list[list[int]], target: int) -> bool:
-        i = 0
-        while i < len(matrix):
-            if matrix[i][0] > target:
-                j = 0
-                while j < len(matrix[i-1]):
-                    if target in matrix[i-1]:
-                        return True
-                    j += 1
-                break
-            
-            i += 1
+        m = len(matrix)
+        n = len(matrix[0])
+
+        left = 0
+        right = m * n - 1
+
+        while left <= right:
+            mid = (left + right) // 2
+
+            row = mid // n
+            col = mid % n
+
+            value = matrix[row][col]
+
+            if value == target:
+                return True
+            elif value < target:
+                left = mid + 1
+            else:
+                right = mid - 1
 
         return False
             
